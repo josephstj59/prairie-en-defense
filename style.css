@@ -9,8 +9,6 @@
   --parch-2: #f1dfbc;
   --gold: #f2b636;
   --ink: #3a2a1c;
-  --green: #6f9e4f;
-  --red: #c8503f;
   --shadow: 0 4px 0 var(--wood-dark), 0 8px 20px rgba(40, 25, 10, 0.28);
 }
 
@@ -167,13 +165,6 @@ canvas#scene {
 .stat.gold b { color: #9a6a12; }
 .stat.lives b { color: #b53d31; }
 .stat.timer b { font-size: 13px; color: #4f6f3a; }
-
-.stat.pulse { animation: pulse 0.45s ease; }
-@keyframes pulse {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.14); }
-  100% { transform: scale(1); }
-}
 
 .round {
   width: 40px;
@@ -430,13 +421,6 @@ canvas#scene {
   background: linear-gradient(180deg, #f8ecd2, #e3cfa6);
   box-shadow: 0 4px 0 #8a5a33;
   color: #4d2f1b;
-}
-
-.btn.danger {
-  border-color: #8f3529;
-  background: linear-gradient(180deg, #f0a08f, #cf6c57);
-  box-shadow: 0 4px 0 #8f3529;
-  color: #3d1712;
 }
 
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }

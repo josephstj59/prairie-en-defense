@@ -750,6 +750,7 @@ const state = {
   vitesse: 1,
   survol: null,
   totalKills: 0,
+  vagueTotal: 0,
 };
 
 let ennemis = [];
@@ -1625,6 +1626,7 @@ function demarrerVague() {
   state.spawners = vague.map(([type, nombre, intervalle, delai]) => ({
     type, restant: nombre, intervalle, t: delai || 0,
   }));
+  state.vagueTotal = state.spawners.reduce((total, s) => total + s.restant, 0);
   syncHUD();
 }
 
@@ -1668,6 +1670,7 @@ function terminerVague() {
   state.phaseVague = 'prep';
   state.prep = PAUSE_VAGUE;
   state.spawners = [];
+  state.vagueTotal = 0;
   toast('Vague repoussée ! +' + bonus + ' or');
   syncHUD();
 }
@@ -1679,7 +1682,7 @@ function commencerNiveau(index) {
   state.phaseVague = 'prep';
   state.prep = PAUSE_VAGUE;
   state.spawners = [];
-  if (index > 0) state.or += BONUS_NIVEAU;
+  /* Le bonus de niveau est versé une seule fois, à la fin du niveau précédent. */
   syncHUD();
   toast('Niveau ' + (index + 1) + ' : ' + NIVEAUX[index].nom);
 }
@@ -1701,6 +1704,8 @@ function niveauTermine() {
     return;
   }
   state.phase = 'niveauTermine';
+  /* Bonus versé une seule fois, ici, et annoncé dans l'écran de fin de niveau. */
+  state.or += BONUS_NIVEAU;
   syncHUD();
   const suivant = state.niveau + 1;
   afficherOverlay(
@@ -1834,7 +1839,14 @@ function syncHUD() {
 
   const nombreVagues = NIVEAUX[state.niveau].vagues.length;
   elVagueLabel.textContent = 'Vague ' + Math.min(state.vague + 1, nombreVagues) + ' / ' + nombreVagues;
-  elVagueRemplissage.style.width = (state.vague / nombreVagues) * 100 + '%';
+  /* Progression du niveau : vagues finies + avancement de la vague en cours. */
+  let progression = state.vague;
+  if (state.phaseVague === 'spawning' && state.vagueTotal > 0) {
+    let restants = compterEnnemis();
+    for (const s of state.spawners) restants += Math.max(0, s.restant);
+    progression += clamp(1 - restants / state.vagueTotal, 0, 1);
+  }
+  elVagueRemplissage.style.width = (progression / nombreVagues) * 100 + '%';
 
   if (state.phase === 'playing' && state.phaseVague === 'prep') {
     elVagueEta.textContent = 'Prochaine vague dans ' + Math.ceil(state.prep) + ' s — clique ici pour lancer';
