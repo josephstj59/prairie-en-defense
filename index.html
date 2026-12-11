@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#7fb85a" />
+<title>Prairie en Défense — Tower Defense 3D</title>
+<link rel="stylesheet" href="style.css" />
+<!-- Three.js arrive par CDN, en module ES -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+  <!-- La scène 3D -->
+  <canvas id="scene"></canvas>
+
+  <!-- Interface de jeu (HTML par-dessus la scène) -->
+  <div id="hud">
+    <div class="topbar">
+      <div class="panel level">
+        <span class="badge">Niveau <b id="level-num">1</b></span>
+        <span class="lvl-name" id="level-name">Prairie des Coquelicots</span>
+      </div>
+
+      <div class="panel wave">
+        <div class="wave-top">
+          <span id="wave-label">Vague 0 / 0</span>
+          <span id="route-label">Route : 17 cases</span>
+        </div>
+        <div class="bar"><i id="wave-fill"></i></div>
+        <div class="wave-eta" id="wave-eta">Prépare ton labyrinthe…</div>
+      </div>
+
+      <div class="panel res">
+        <div class="stat gold" title="Or"><span>🪙</span><b id="gold">0</b></div>
+        <div class="stat lives" title="Vies"><span>❤️</span><b id="lives">0</b></div>
+        <div class="stat timer" title="Chrono du défi (2 heures)"><span>⏳</span><b id="timer">2:00:00</b></div>
+        <button class="round" id="btn-pause" title="Pause (Espace)">⏸</button>
+        <button class="round" id="btn-speed" title="Vitesse x2">×1</button>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="hint" id="hint">Choisis une construction, puis clique sur une case de la prairie.</div>
+      <div class="buildbar">
+        <div class="build-title">
+          <span>Construction</span>
+          <span id="tool-info"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="overlay" class="overlay show">
+    <div class="ov-card">
+      <h1>Chargement…</h1>
+      <p>La prairie arrive. Three.js se charge depuis le CDN.</p>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
